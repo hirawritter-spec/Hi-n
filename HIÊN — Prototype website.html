@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HIÊN — Một tách trà, một miền chữ, một khoảng lặng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Be+Vietnam+Pro:wght@400;500&display=swap">
+<style>
+:root{--bg:#f6f0e4;--surface:#fbf7ee;--ink:#3b2b20;--mute:#7a6a5a;--tea:#5b4030;--olive:#6b7140;--purple:#8a7a93;--terra:#b5654a;--line:#e0d5bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1f1914;--surface:#2a221b;--ink:#efe6d4;--mute:#b3a58f;--tea:#d3b79c;--olive:#a7b06a;--purple:#b5a7c0;--terra:#d98b6e;--line:#43382d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1f1914;--surface:#2a221b;--ink:#efe6d4;--mute:#b3a58f;--tea:#d3b79c;--olive:#a7b06a;--purple:#b5a7c0;--terra:#d98b6e;--line:#43382d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Be Vietnam Pro',system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:'Lora',Georgia,serif;font-weight:400;line-height:1.25;color:var(--tea)}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);margin:.2em 0}h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}h3{font-size:1.2rem;margin:.3em 0}
+a{color:var(--terra)}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav{max-width:1080px;margin:auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+nav .logo{font-family:'Lora',serif;font-size:1.5rem;letter-spacing:.2em;color:var(--tea);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--ink);text-decoration:none;font-size:.9rem;padding:2px 0;border-bottom:1px solid transparent}
+nav a.l.on,nav a.l:hover{border-color:var(--terra)}
+select,input,textarea,button{font:inherit;color:var(--ink)}
+select,input,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);background:var(--surface);border-radius:4px}
+textarea{min-height:110px}label{display:block;font-size:.85rem;color:var(--mute);margin:12px 0 4px}
+.btn{display:inline-block;background:var(--tea);color:var(--bg);border:0;padding:9px 20px;border-radius:2px;cursor:pointer;text-decoration:none;font-size:.9rem}
+.btn.o{background:none;color:var(--tea);border:1px solid var(--tea)}.btn.s{padding:4px 10px;font-size:.8rem}
+main{max-width:1080px;margin:auto;padding:0 20px 60px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.hero{padding:70px 0 50px}.hero p.t{font-family:'Lora',serif;font-style:italic;font-size:1.2rem;color:var(--mute)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);padding:18px;border-radius:3px}
+.cover{aspect-ratio:3/4;border-radius:2px;display:flex;align-items:flex-end;padding:16px;color:#fffaf0;font-family:'Lora',serif;font-size:1.4rem;margin-bottom:12px}
+.c1{background:linear-gradient(160deg,#8a7a93,#5b4a6b)}.c2{background:linear-gradient(160deg,#b5654a,#7d3f2c)}.c3{background:linear-gradient(160deg,#6b7140,#434a27)}
+.tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:20px;padding:1px 10px;color:var(--mute);margin:0 4px 4px 0}
+.st{font-size:.72rem;padding:2px 9px;border-radius:20px;background:var(--purple);color:#fff;white-space:nowrap}
+.st.PUBLISHED,.st.APPROVED{background:var(--olive)}.st.REJECTED{background:var(--terra)}
+.note{background:var(--surface);border-left:3px solid var(--purple);padding:10px 14px;font-size:.85rem;color:var(--mute);margin:16px 0}
+.two{display:grid;gap:30px;grid-template-columns:1fr 1fr}@media(max-width:720px){.two{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--mute);font-size:.85rem}
+.body{max-width:640px;font-family:'Lora',serif;font-size:1.1rem}
+</style>
+</head>
+<body>
+<header><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer>HIÊN · Cultural Tea &amp; Literary Experience · Thái Nguyên<br>Bản prototype giao diện — toàn bộ nội dung là dữ liệu minh họa.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ISSUES=[
+ {slug:'ngay-hom-ay',title:'Ngày hôm ấy',cls:'c1',intro:'Số ấn phẩm về ký ức và những mùa đã qua. (Mô tả minh họa)'},
+ {slug:'bep-dong',title:'Bếp đông',cls:'c2',intro:'Số ấn phẩm về hơi ấm và mùa lạnh. (Mô tả minh họa)'},
+ {slug:'so-tiep-theo',title:'Những số tiếp theo',cls:'c3',intro:'Sắp ra mắt.'}];
+const WORKS=[
+ ['lau-dai-ky-uc','Lâu đài ký ức','ngay-hom-ay','Tản văn'],['co-mot-thoi-nhu-the','Có một thời như thế','ngay-hom-ay','Tản văn'],
+ ['mua-hoa-cu','Mùa hoa cũ','ngay-hom-ay','Thơ'],['ha-cuoi','Hạ cuối','ngay-hom-ay','Thơ'],
+ ['giua-nhung-tang-may','Giữa những tầng mây','ngay-hom-ay','Truyện ngắn'],
+ ['bep-dong','Bếp đông','bep-dong','Tản văn'],['phia-ben-kia-bau-troi','Phía bên kia bầu trời','bep-dong','Truyện ngắn']
+].map(([slug,title,issue,genre])=>({slug,title,issue,genre,author:'[Tác giả — chờ cập nhật]'}));
+const FLOW=['PENDING','UNDER REVIEW','REVISION REQUESTED','APPROVED','REJECTED','PUBLISHED'];
+const GENRES=['Thơ','Truyện ngắn','Tản văn','Thư','Hội họa','Nhiếp ảnh','Khác'];
+let S={role:'visitor',subs:[
+ {id:1,title:'Bài thơ minh họa A',author:'Bút danh minh họa',genre:'Thơ',body:'[Văn bản mẫu — dữ liệu minh họa]',kind:'sub',status:'PUBLISHED',from:'ngay-hom-ay',date:'2026-12-01'},
+ {id:2,title:'Ghi chép minh họa B',author:'Ẩn danh',genre:'Thư',body:'[Văn bản mẫu — dữ liệu minh họa]',kind:'ref',status:'PUBLISHED',from:'bep-dong',date:'2026-12-03'},
+ {id:3,title:'Tản văn chờ duyệt',author:'Bút danh minh họa',genre:'Tản văn',body:'[Văn bản mẫu]',kind:'sub',status:'PENDING',from:'',date:'2026-12-06',mine:1}]};
+try{const x=JSON.parse(localStorage.getItem('hien_proto')||'null');if(x&&x.subs)S.subs=x.subs}catch(e){}
+const save=()=>{try{localStorage.setItem('hien_proto',JSON.stringify({subs:S.subs}))}catch(e){}};
+const isEd=()=>S.role==='editor',nextId=()=>Math.max(0,...S.subs.map(s=>s.id))+1;
+const NAV=[['home','Trang chủ'],['about','Về HIÊN'],['creators','Không gian sáng tạo'],['publications','Thư viện ấn phẩm'],['continuations','Những trang viết tiếp']];
+function nav(h){document.getElementById('nav').innerHTML='<a class="logo" href="#home">HIÊN</a>'+NAV.map(([k,t])=>`<a class="l ${h.startsWith(k)||(k==='publications'&&(h.startsWith('issue-')||h.startsWith('work-')))?'on':''}" href="#${k}">${t}</a>`).join('')+
+ `<select aria-label="Vai trò (mô phỏng)" style="width:auto;font-size:.8rem" onchange="S.role=this.value;route()"><option value="visitor" ${S.role=='visitor'?'selected':''}>Khách</option><option value="contributor" ${S.role=='contributor'?'selected':''}>Cộng tác viên</option><option value="editor" ${S.role=='editor'?'selected':''}>Biên tập viên</option></select>`+(isEd()?'<a class="l" href="#admin">Quản trị</a>':'')}
+const issueCard=i=>`<a href="#issue-${i.slug}" style="text-decoration:none;color:inherit"><div class="cover ${i.cls}">${esc(i.title)}</div><div class="eyebrow">Ấn phẩm</div></a>`;
+const gate=need=>need==='contributor'&&S.role==='visitor'?'<div class="note">Cần đăng nhập để dùng chức năng này. Đây là prototype: hãy chọn vai trò "Cộng tác viên" ở thanh trên để thử. Bản thật dùng Supabase Auth và RLS.</div>':'';
+function formHTML(kind,workSlug){return `<form onsubmit="return sub(event,'${kind}','${workSlug||''}')">
+<label>Tên hoặc bút danh</label><input name="author" required maxlength="80">
+<label>Email liên hệ (không công khai)</label><input name="email" type="email" required>
+<label>${kind==='ref'?'Hình thức đóng góp':'Thể loại'}</label><select name="genre">${(kind==='ref'?['Cảm nghĩ ngắn',...GENRES]:GENRES).map(g=>`<option>${g}</option>`).join('')}</select>
+${kind==='sub'?'<label>Tên tác phẩm</label><input name="title" required maxlength="120">':''}
+<label>Nội dung</label><textarea name="body" required maxlength="8000"></textarea>
+<label>Hiển thị tên</label><select name="vis"><option>Bút danh</option><option>Tên thật</option><option>Ẩn danh</option></select>
+<label>Tệp đính kèm (prototype: chưa tải lên thật; bản thật giới hạn loại/dung lượng)</label><input type="file" disabled>
+<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:6px"> Tôi giữ bản quyền và đồng ý để HIÊN sử dụng/xuất bản trong phạm vi đã nêu trong quy định gửi tác phẩm.</label>
+<input name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<p><button class="btn">Gửi</button></p></form>`}
+function sub(e,kind,slug){e.preventDefault();const f=new FormData(e.target);if(f.get('hp'))return false;
+ const w=WORKS.find(x=>x.slug===slug);
+ S.subs.push({id:nextId(),title:kind==='ref'?'Phản hồi: '+(w?w.title:''):f.get('title'),author:f.get('author'),genre:f.get('genre'),body:f.get('body'),kind,status:'PENDING',from:w?w.issue:'',date:new Date().toISOString().slice(0,10),mine:1});
+ save();e.target.outerHTML='<div class="note">Đã nhận (mô phỏng). Bài ở trạng thái PENDING, không hiển thị công khai cho đến khi biên tập viên xuất bản.</div>';return false}
+const views={
+home:()=>`<div class="hero"><div class="eyebrow">Cultural Tea &amp; Literary Experience</div><h1>Một tách trà<br>Một miền chữ<br>Một khoảng lặng</h1><p class="t">Quà tặng văn hóa từ trà Thái Nguyên, văn học và mỹ thuật.</p><a class="btn" href="#publications">Đọc ấn phẩm</a> <a class="btn o" href="#creators">Cùng sáng tạo</a></div>
+<section class="two"><div><div class="eyebrow">Câu chuyện</div><h2>Đọc chậm, uống trà chậm.</h2></div><p>HIÊN kết nối trà, chữ và tranh thành những ấn phẩm nhỏ, để người đọc dừng lại một chút và viết tiếp câu chuyện của riêng mình. (Văn bản minh họa)</p></section>
+<section><div class="eyebrow">Ấn phẩm nổi bật</div><div class="grid" style="margin-top:14px">${ISSUES.map(issueCard).join('')}</div></section>
+<section class="two"><div><div class="eyebrow">Lời mời</div><h2>Gửi tác phẩm của bạn</h2></div><div><p>Thơ, truyện ngắn, tản văn, thư, tranh, ảnh. HIÊN đọc từng bài.</p><a class="btn o" href="#creators">Vào không gian sáng tạo</a></div></section>
+<section><div class="eyebrow">Tuyển chọn</div><h2>Những trang viết tiếp</h2>${listPub(2)}<p><a href="#continuations">Xem tất cả →</a></p></section>
+<section class="two"><div><div class="eyebrow">Văn hóa trà</div><h2>Trà Thái Nguyên</h2></div><p>Khu vực giới thiệu trà và cách thưởng trà. (Nội dung chờ HIÊN cung cấp)</p></section>`,
+about:()=>`<div class="hero"><div class="eyebrow">Về HIÊN</div><h1>Một khoảng lặng giữa những ngày vội.</h1></div>
+${[['Câu chuyện hình thành','Chờ nội dung chính thức từ HIÊN.'],['Tầm nhìn','Chờ nội dung chính thức.'],['Sứ mệnh','Chờ nội dung chính thức.'],['Giá trị cốt lõi','Hoài niệm · tinh tế · kết nối · sáng tạo (gợi ý từ brief).'],['Trà · Văn học · Mỹ thuật','Ba chất liệu làm nên mỗi ấn phẩm.'],['Đội ngũ &amp; cộng tác viên','[Chờ thông tin thành viên thật]']].map(([a,b])=>`<section class="two"><h2>${a}</h2><p>${b}</p></section>`).join('')}`,
+creators:()=>`<div class="hero"><div class="eyebrow">Không gian sáng tạo</div><h1>Lời mời cộng tác</h1></div>
+<section><h2>Chủ đề HIÊN đang tìm</h2>${['Ký ức','Mùa lạnh','Bầu trời','Trà và người'].map(t=>`<span class="tag">${t}</span>`).join('')}<p class="note">Chủ đề minh họa; quản trị viên sẽ chỉnh sửa trong bản thật.</p></section>
+<section class="two"><div><h2>Gửi tác phẩm</h2>${gate('contributor')}${S.role==='visitor'?'':formHTML('sub')}</div>
+<div><h2>Trạng thái bài gửi của tôi</h2>${S.role==='visitor'?'<p>Đăng nhập để xem.</p>':`<table>${S.subs.filter(s=>s.mine&&s.kind==='sub').map(s=>`<tr><td>${esc(s.title)}</td><td><span class="st ${s.status.split(' ')[0]}">${s.status}</span></td></tr>`).join('')||'<tr><td>Chưa có bài.</td></tr>'}</table><p style="font-size:.8rem;color:var(--mute)">Người gửi chỉ xem, không tự đổi trạng thái.</p>`}
+<h2 style="margin-top:30px">Cộng đồng</h2><p class="note">Bài trao đổi và bình luận cũng qua kiểm duyệt trước khi công khai. Phần này làm ở giai đoạn 3 cùng backend.</p></div></section>`,
+publications:()=>`<div class="hero"><div class="eyebrow">Thư viện</div><h1>Ấn phẩm HIÊN</h1></div><div class="grid">${ISSUES.map(issueCard).join('')}</div>`,
+continuations:()=>{return `<div class="hero"><div class="eyebrow">Ấn phẩm mở rộng từ độc giả</div><h1>Những trang viết tiếp</h1><p class="t">Số 01 (minh họa)</p></div>${['Thơ','Truyện ngắn','Tản văn','Thư','Hội họa','Nhiếp ảnh'].map(c=>{const l=S.subs.filter(s=>s.status==='PUBLISHED'&&s.genre===c);return l.length?`<section><div class="eyebrow">${c}</div>${l.map(pubItem).join('')}</section>`:''}).join('')||''}<section>${listPub(99)}</section>`}};
+const pubItem=s=>{const i=ISSUES.find(x=>x.slug===s.from);return `<div class="card" style="margin:12px 0"><h3>${esc(s.title)}</h3><span class="tag">${esc(s.genre)}</span><span class="tag">${esc(s.author)}</span><span class="tag">${s.date}</span>${i?`<span class="tag">Cảm hứng: ${esc(i.title)}</span>`:''}<p class="body">${esc(s.body)}</p></div>`};
+const listPub=n=>S.subs.filter(s=>s.status==='PUBLISHED').slice(0,n).map(pubItem).join('')||'<p>Chưa có tác phẩm xuất bản.</p>';
+function issueView(slug){const i=ISSUES.find(x=>x.slug===slug);if(!i)return'<p>Không tìm thấy.</p>';return `<div class="hero"><a href="#publications">← Thư viện</a><h1>${esc(i.title)}</h1><p class="t">${esc(i.intro)}</p></div><div class="grid">${WORKS.filter(w=>w.issue===slug).map(w=>`<a class="card" href="#work-${w.slug}" style="text-decoration:none;color:inherit"><h3>${w.title}</h3><span class="tag">${w.genre}</span><br><small>${w.author}</small></a>`).join('')||'<p>Chưa có tác phẩm.</p>'}</div><p class="note">Phân bổ tác phẩm theo số là minh họa, cần HIÊN xác nhận.</p>`}
+function workView(slug){const w=WORKS.find(x=>x.slug===slug);if(!w)return'<p>Không tìm thấy.</p>';const i=ISSUES.find(x=>x.slug===w.issue);
+ return `<div class="hero"><a href="#issue-${i.slug}">← ${esc(i.title)}</a><h1>${w.title}</h1><span class="tag">${w.genre}</span><span class="tag">${w.author}</span></div><section><p class="body">[Nội dung mẫu — dữ liệu minh họa. Chưa có văn bản chính thức nên không gán nội dung cho tác giả thật.]</p><p><button class="btn o s" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href).catch(()=>{})">Sao chép liên kết chia sẻ</button></p></section><section><h2>Gửi cảm nghĩ sau khi đọc</h2><p>Cảm nghĩ, thơ, truyện, thư, tranh hoặc ảnh. Mọi đóng góp ở trạng thái chờ duyệt.</p>${formHTML('ref',slug)}</section>`}
+function adminView(){if(!isEd())return '<div class="hero"><h1>Không có quyền</h1><p>Trong bản thật, chặn này nằm ở server và RLS, không chỉ ẩn nút.</p></div>';
+ return `<div class="hero"><div class="eyebrow">Dashboard (mô phỏng)</div><h1>Quản trị</h1></div><section><h2>Hàng chờ xét duyệt</h2><div class="scroll"><table><tr><th>Loại</th><th>Tiêu đề</th><th>Tác giả</th><th>Trạng thái</th><th>Thao tác</th></tr>${S.subs.map(s=>`<tr><td>${s.kind==='ref'?'Cảm nghĩ':'Bài gửi'}</td><td>${esc(s.title)}</td><td>${esc(s.author)}</td><td><span class="st ${s.status.split(' ')[0]}">${s.status}</span></td><td>${acts(s)}</td></tr>`).join('')}</table></div></section>
+<section><h2>Mã QR theo tác phẩm</h2><div class="grid">${WORKS.map(w=>`<div class="card"><b>${w.title}</b><div id="qr-${w.slug}" style="margin:10px 0;background:#fff;padding:8px;display:inline-block"></div><br><small>/works/${w.slug}</small></div>`).join('')}</div><p class="note">QR dẫn tới liên kết ổn định của từng tác phẩm. Trong trang xem trước này chưa có nút tải; bấm giữ/nhấp phải để lưu ảnh. Bản thật sẽ có nút tải PNG/SVG và dùng tên miền riêng.</p></section>`}
+const T={PENDING:['UNDER REVIEW'],'UNDER REVIEW':['REVISION REQUESTED','APPROVED','REJECTED'],'REVISION REQUESTED':['UNDER REVIEW'],APPROVED:['PUBLISHED']};
+const acts=s=>(T[s.status]||[]).map(n=>`<button class="btn o s" onclick="setSt(${s.id},'${n}')">→ ${n}</button>`).join(' ')||'—';
+function setSt(id,st){const s=S.subs.find(x=>x.id===id);if(s&&isEd()&&(T[s.status]||[]).includes(st)){s.status=st;save();route()}}
+function route(){const h=(location.hash||'#home').slice(1);nav(h);const a=document.getElementById('app');
+ a.innerHTML=h.startsWith('issue-')?issueView(h.slice(6)):h.startsWith('work-')?workView(h.slice(5)):h==='admin'?adminView():(views[h]||views.home)();
+ if(h==='admin'&&isEd()&&window.QRCode)WORKS.forEach(w=>{const el=document.getElementById('qr-'+w.slug);if(el)new QRCode(el,{text:location.href.split('#')[0]+'#work-'+w.slug,width:110,height:110})});window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
